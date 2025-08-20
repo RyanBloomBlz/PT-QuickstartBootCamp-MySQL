@@ -8,10 +8,10 @@ import projects.exception.DbException;
 
 public class ProjectService {
 	
-	private ProjectDao projectDao = new ProjectDao();
+	private ProjectDao projectDao = new ProjectDao(); // Create a new DAO object
 
 	public Project addProject(Project project) {
-		return projectDao.insertProject(project);
+		return projectDao.insertProject(project); // We are basically just passing most of these off to the DAO
 	}
 
 	public List<Project> fetchAllProjects() {
@@ -19,15 +19,15 @@ public class ProjectService {
 	}
 
 	public Project fetchProjectById(Integer projectId) {
-		return projectDao.fetchProjectById(projectId).orElseThrow(
-				() -> new NoSuchElementException(
+		return projectDao.fetchProjectById(projectId).orElseThrow( // Pass off to the DAO, unless the number is bogus
+				() -> new NoSuchElementException( // If it is, throw an exception
 				"Project with project ID=" + projectId 
 				+ " does not exist."));
 	}
 
 	public void modifyProjectDetails(Project project) {
 		if (!projectDao.modifyProjectDetails(project)) { 
-			throw new DbException("Project with ID=" + project.getProjectId() + " does not exist.");
+			throw new DbException("Project with ID=" + project.getProjectId() + " does not exist."); // A different, cleaner way to throw for a bogus number
 		}
 	}
 
